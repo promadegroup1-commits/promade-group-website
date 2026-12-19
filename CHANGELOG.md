@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19 — Use the supplied PROMADE GROUP logo
+
+- Replaced the hand-drawn header/footer mark with the logo artwork shown on the supplied brand style board, using the original artwork as a cropped image sprite for light and dark backgrounds.
+- Added the supplied board image under `public/images/general/` so the logo remains faithful to the provided reference.
+
 ## 2026-12-19 — Internal page visual refinement
 
 - Rebuilt the dedicated pages with distinct, responsive layouts for commercial cleaning, residential cleaning, the illustrative gallery, company approach, reviews, and California service areas.
@@ -14,4 +19,3 @@
 - Added `WEBSITE_GUIDE.md` and centralized new-page photo IDs, gallery entries, and page metadata in `src/site-content.ts`.
 - Preserved the existing homepage, quote and appointment form structure and behavior, admin workspace, estimate behavior, and current demo/backend behavior.
 - No email provider was configured. No real customer details, reviews, service-area cities, certifications, or completed project claims were added.
-

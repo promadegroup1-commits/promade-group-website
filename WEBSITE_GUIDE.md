@@ -33,6 +33,8 @@ The homepage and request/admin areas remain in the original application. Shared 
 
 ## Images and gallery
 
+The header and footer use the exact PROMADE GROUP logo artwork visible in the supplied brand style board, stored at `public/images/general/promade-brand-style-board.png` and positioned with a CSS crop in `src/styles.css`. The project did not contain a standalone logo file. If the company later supplies the original transparent PNG or SVG, replace the cropped board reference with that optimized standalone file.
+
 The current new-page photography is illustrative Unsplash imagery, marked as illustrative and not PROMADE GROUP work. Image IDs, alt text, gallery titles, and categories are centralized in `src/site-content.ts` (`photoIds` and `illustrativeGallery`). To replace a photo, update its image ID there. The gallery filter and cards are rendered in `WorkPage` in `src/site-pages.tsx`.
 
 Future company photographs can be organized in:
@@ -60,4 +62,3 @@ Contact details are in the existing homepage/footer code: +1 (323) 573-0782, pro
 Page titles and descriptions are in `src/site-content.ts` and applied by `App` in `src/main.tsx`. Default description, Open Graph values, and canonical URL are in `index.html`. `vercel.json` rewrites direct page URLs to the Vite app so refreshes continue to work.
 
 Run locally from this folder with `pnpm dev`; make a production build with `pnpm run build`. Preview builds should use the existing Vercel project and a review branch/pull request. Do not merge or deploy to production until the owner approves.
-
