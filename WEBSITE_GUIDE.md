@@ -19,7 +19,7 @@ React, Vite, TypeScript, and Tailwind CSS. The application is a Vite single-page
 | Appointment request | `/#appointment` | Existing `RequestPage` in `src/main.tsx` |
 | Internal admin | `/#admin` | Existing `AdminPage` in `src/main.tsx` |
 
-The homepage and request/admin areas remain in the original application. Shared navigation and footer are `Header` and `Footer` in `src/main.tsx`. The new informational page layouts and reusable page cards are in `src/site-pages.tsx`.
+The homepage and request/admin areas remain in the original application. Shared navigation and footer are `Header` and `Footer` in `src/main.tsx`. The informational page layouts are in `src/site-pages.tsx`, with shared responsive page styles in `src/styles.css`.
 
 ## Design system
 
