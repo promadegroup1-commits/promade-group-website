@@ -4,10 +4,11 @@ Independent React + Vite + TypeScript project for the PROMADE GROUP one-page web
 
 ## Run the local preview
 
-This environment already has Vite and React available in the parent workspace. From this directory:
+Install the project dependencies once, then run the local preview:
 
 ```powershell
-pnpm run dev -- --host 0.0.0.0 --port 5174
+pnpm install
+pnpm dev
 ```
 
 The production bundle can be generated with:
@@ -16,7 +17,7 @@ The production bundle can be generated with:
 pnpm run build
 ```
 
-The Vite production build was run successfully. This preview environment could not reach the npm registry to fetch the missing local packages, so it uses available parent-workspace Vite/React dependencies. For a standalone install when npm registry access is available, run `pnpm install --ignore-workspace` in this folder, then use the standard `vite` / `tsc` scripts and enable the Tailwind Vite plugin.
+Run `pnpm build` to type-check the project and generate the production bundle.
 
 ## Application behavior
 
@@ -39,6 +40,15 @@ The Vite production build was run successfully. This preview environment could n
 8. Configure actual team availability after it is confirmed. Availability is informational; client-selected times remain requests until team approval.
 9. Configure and test the Supabase Auth email provider before inviting staff. Create the company owner first; owner bootstrap is intentionally a manual step.
 
+## Customer request email notification (not enabled by default)
+
+- Customer submissions are sent to a Supabase Edge Function. The function validates the request, stores it in `quote_requests`, and sends a notification to `promadegroup1@gmail.com` through Resend.
+- Resend receives the submitted request details so it can deliver the notification. Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` as Supabase function secrets only; never put these in Vercel or a `VITE_` variable.
+- Resend requires a verified sender domain for production delivery. Configure DNS for a domain the company controls before turning on the live form. The current `vercel.app` address is not a sender domain.
+- Set the Vercel build variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` only after the Edge Function and email secrets are configured and tested. The demo notice remains visible while these public Supabase client settings are absent.
+- Deploy with `supabase functions deploy submit-request --project-ref hghbmjcinrtwhhnwuewy`. The `submit-request` function is public so unauthenticated customers can use it; it validates fields and stores data with a server-side service-role key. Keep all service secrets in Supabase Function Secrets.
+- Verify an end-to-end test using clearly fictional details, and confirm the request appears in the admin workspace and the notification arrives at the company inbox before accepting real requests.
+
 ## Business details shown on the site
 
 - PROMADE GROUP · California, USA
@@ -47,3 +57,4 @@ The Vite production build was run successfully. This preview environment could n
 - Instagram: @promade_group
 
 No deployment, payments, or customer messages are configured by this project.
+
