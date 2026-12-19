@@ -1,2 +1,6 @@
 [functions.invite-team-member]
 verify_jwt = true
+
+[functions.submit-request]
+verify_jwt = false
+
