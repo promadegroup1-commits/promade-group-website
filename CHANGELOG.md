@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 — Internal page visual refinement
+
+- Rebuilt the dedicated pages with distinct, responsive layouts for commercial cleaning, residential cleaning, the illustrative gallery, company approach, reviews, and California service areas.
+- Added consistent page typography, photography treatments, section spacing, and mobile layouts that use the existing navy and orange brand palette.
+- Kept the homepage structure, quote and appointment forms, admin area, business claims, and estimate behavior unchanged.
+- Built successfully with `pnpm run build`; this preview is for review and does not update production.
+
 ## 2026-12-19 — First informational-page expansion
 
 - Added independent routes for Commercial Cleaning, Residential Cleaning, Our Work, About Us, Reviews, and Service Areas.
