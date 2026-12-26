@@ -145,3 +145,64 @@ h1,h2,h3{font-family:var(--heading)}.intro-grid h2,.section-header h2,.about h2,
 @media (min-width:1201px) and (max-width:1450px){html[lang="pt-BR"] .nav{gap:12px}html[lang="pt-BR"] .nav>a{font-size:13px}html[lang="pt-BR"] .header-inner{gap:18px}}
 
 @media(max-width:760px){.request-contact{display:grid;margin-top:20px;padding-top:16px;gap:10px;font-size:14px}.request-contact a{min-height:42px;align-items:center}.request-contact svg{stroke-width:1.8}}
+
+/* V2 homepage spacing refinement — preserve the approved header and hero.
+   Scope each adjustment below the hero to the homepage only. */
+main:has(> .hero-final) > .section-pad:not(.intro) { padding-block: 96px; }
+main:has(> .hero-final) .section-header { gap: 48px; margin-bottom: 40px; }
+main:has(> .hero-final) .section-header .eyebrow,
+main:has(> .hero-final) .about-copy .eyebrow { margin-bottom: 24px; }
+main:has(> .hero-final) .service-cards,
+main:has(> .hero-final) .work-grid { gap: 32px; }
+main:has(> .hero-final) .service-card-top { top: 28px; left: 32px; right: 32px; }
+main:has(> .hero-final) .service-card-copy { left: 32px; right: 32px; bottom: 32px; }
+main:has(> .hero-final) .service-card h3 { margin-bottom: 16px; }
+main:has(> .hero-final) .service-card p { margin-bottom: 24px; }
+main:has(> .hero-final) .service-note { margin-top: 24px; }
+main:has(> .hero-final) .about-grid { gap: 64px; }
+main:has(> .hero-final) .about-copy > p { margin: 24px 0; }
+main:has(> .hero-final) .about-copy ul { gap: 16px; margin-bottom: 32px; }
+main:has(> .hero-final) .areas-inner { gap: 32px; }
+main:has(> .hero-final) .areas p { margin-top: 16px; }
+main:has(> .hero-final) .contact-grid { gap: 80px; }
+main:has(> .hero-final) .contact h2 { margin: 24px 0; }
+main:has(> .hero-final) .contact-links { margin-top: 32px; gap: 16px; }
+main:has(> .hero-final) .contact-cta-card { padding: 40px; }
+main:has(> .hero-final) .contact-cta-card h3 { margin: 24px 0 12px; }
+main:has(> .hero-final) .contact-cta-card p { margin-bottom: 24px; }
+main:has(> .hero-final) .cta-buttons { gap: 12px; }
+main:has(> .hero-final) .contact-cta-card small { margin-top: 16px; }
+main:has(> .hero-final) + .footer .footer-main {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, 1fr);
+  gap: 48px; padding-block: 64px 48px;
+}
+main:has(> .hero-final) + .footer .footer-nav { gap: 16px; }
+main:has(> .hero-final) + .footer .footer-nav > span { margin-bottom: 4px; }
+main:has(> .hero-final) + .footer .footer-nav a { overflow-wrap: anywhere; }
+main:has(> .hero-final) + .footer .footer-bottom { padding-block: 24px; }
+@media (max-width: 1050px) {
+  main:has(> .hero-final) .about-grid,
+  main:has(> .hero-final) .contact-grid { gap: 48px; }
+  main:has(> .hero-final) .contact-cta-card { padding: 32px; }
+  main:has(> .hero-final) + .footer .footer-main { gap: 32px; }
+}
+@media (max-width: 760px) {
+  main:has(> .hero-final) > .section-pad:not(.intro) { padding-block: 64px; }
+  main:has(> .hero-final) .section-header { gap: 24px; margin-bottom: 32px; }
+  main:has(> .hero-final) .service-cards,
+  main:has(> .hero-final) .work-grid { gap: 24px; }
+  main:has(> .hero-final) .service-card-top { top: 24px; left: 24px; right: 24px; }
+  main:has(> .hero-final) .service-card-copy { left: 24px; right: 24px; bottom: 24px; }
+  main:has(> .hero-final) .about-grid,
+  main:has(> .hero-final) .contact-grid { gap: 32px; }
+  main:has(> .hero-final) .areas-inner { gap: 20px; }
+  main:has(> .hero-final) .contact-cta-card { padding: 24px; }
+  main:has(> .hero-final) + .footer .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding-block: 48px 40px;
+  }
+  main:has(> .hero-final) + .footer .footer-bottom { gap: 12px; padding-block: 20px; }
+}
+@media (max-width: 480px) {
+  main:has(> .hero-final) + .footer .footer-main { grid-template-columns: minmax(0, 1fr); }
+  main:has(> .hero-final) + .footer .footer-main > div:first-child { grid-column: auto; }
+}
